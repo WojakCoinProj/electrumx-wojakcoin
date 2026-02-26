@@ -1,0 +1,7 @@
+# Optional deps needed so tests pass (coins hashes + pytest async)
+# Install: pip install -r requirements-test.txt
+blake256>=0.1.1
+groestlcoin-hash>=1.0.1
+pycryptodomex>=3.8.1
+pytest>=7.0
+pytest-asyncio>=0.21

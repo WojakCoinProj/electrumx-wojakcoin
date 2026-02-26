@@ -1,0 +1,27 @@
+# ElectrumX configuration for WojakCoin (WojakCore)
+# Copy this file to /etc/electrumx.conf or set these as environment variables
+#
+# Prerequisites:
+# - WojakCore (wojakcoind) full node running with txindex=1
+# - RPC enabled (port 20760 by default for mainnet)
+#
+# WojakCore node config (~/.wojakcoin/wojakcoin.conf):
+#   server=1
+#   rpcuser=your_username
+#   rpcpassword=your_password
+#   rpcallowip=127.0.0.1
+#   txindex=1
+# Optional in config (used by run-wojakcoin.sh when building DAEMON_URL):
+#   rpchost=hostname_or_ip   (or rpcconnect=) — default localhost
+#   rpcport=20760           — default 20760
+
+# REQUIRED
+COIN = WojakCoin
+DB_DIRECTORY = /var/electrumx/wojakcoin/db
+DAEMON_URL = http://rpcuser:rpcpassword@localhost:20760/
+
+# Optional: services to expose (WojakCoin uses 50101–50103, 8011 to avoid conflicts)
+# SERVICES = tcp://:50101,ssl://:50103,wss://:50102,rpc://:8011
+
+# Optional: for public server - report your services
+# REPORT_SERVICES = tcp://your-hostname:50101 s50103 wss50102
