@@ -365,7 +365,8 @@ class PeerManager:
                 raise BadPeerError('too many onion peers already')
         else:
             bucket = peer.bucket_for_internal_purposes()
-            if buckets[bucket]:
+            # Allow up to 2 peers per bucket so small networks (e.g. 2 servers) can connect
+            if len(buckets.get(bucket, [])) >= 2:
                 raise BadPeerError(f'too many peers already in bucket {bucket}')
 
         # server.version goes first

@@ -154,7 +154,18 @@ class History:
     def assert_flushed(self):
         assert not self.unflushed
 
+    def _refuse_flush_overflow(self):
+        # History row keys suffix the flush id as a uint16.  Past 65,535
+        # pack_be_uint16 raises and the server dies.  Compaction resets the
+        # counter; refuse to overflow so a restart can compact first.
+        if self.flush_count >= 65535:
+            raise RuntimeError(
+                f'history flush_count {self.flush_count:,d} hit the uint16 '
+                'limit; stop ElectrumX and run electrumx_compact_history'
+            )
+
     def flush(self):
+        self._refuse_flush_overflow()
         start_time = time.monotonic()
         self.flush_count += 1
         flush_id = pack_be_uint16(self.flush_count)
@@ -177,6 +188,7 @@ class History:
 
     def backup(self, hashXs, tx_count):
         # Not certain this is needed, but it doesn't hurt
+        self._refuse_flush_overflow()
         self.flush_count += 1
         nremoves = 0
         bisect_left = bisect.bisect_left

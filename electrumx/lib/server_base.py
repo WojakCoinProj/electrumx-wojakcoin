@@ -37,7 +37,10 @@ class ServerBase:
     '''
     SUPPRESS_MESSAGE_REGEX = re.compile('SSL handshake|Fatal read error on|'
                                         'SSL error in data received|'
-                                        'socket.send() raised exception')
+                                        'socket.send() raised exception|'
+                                        'did not receive a valid HTTP request|'
+                                        'line without CRLF|'
+                                        'InvalidMessage')
     SUPPRESS_TASK_REGEX = re.compile('accept_connection2')
     PYTHON_MIN_VERSION = (3, 7)
 
@@ -80,6 +83,9 @@ class ServerBase:
         '''Suppress spurious messages it appears we cannot control.'''
         message = context.get('message')
         if message and self.SUPPRESS_MESSAGE_REGEX.match(message):
+            return
+        exc = context.get('exception')
+        if exc is not None and self.SUPPRESS_MESSAGE_REGEX.search(str(exc)):
             return
         if self.SUPPRESS_TASK_REGEX.match(repr(context.get('task'))):
             return

@@ -49,8 +49,9 @@ CERT_DIR="/etc/letsencrypt/live/${ELECTRUM_HOST}"
 if [[ -z "${SSL_CERTFILE}" ]] && [[ -f "${CERT_DIR}/fullchain.pem" ]] && [[ -f "${CERT_DIR}/privkey.pem" ]]; then
     export SSL_CERTFILE="${CERT_DIR}/fullchain.pem"
     export SSL_KEYFILE="${CERT_DIR}/privkey.pem"
-    export SERVICES="${SERVICES:-tcp://:50101,ssl://:50103,wss://:50102,rpc://:8011}"
-    export REPORT_SERVICES="${REPORT_SERVICES:-tcp://${ELECTRUM_HOST}:50101,ssl://${ELECTRUM_HOST}:50103,wss://${ELECTRUM_HOST}:50102}"
+    # ssl on 50102 so Electrum wallets connect with raw SSL; wss on 50104 for WebSocket clients
+    export SERVICES="${SERVICES:-tcp://:50101,ssl://:50102,wss://:50104,rpc://:8011}"
+    export REPORT_SERVICES="${REPORT_SERVICES:-tcp://${ELECTRUM_HOST}:50101,ssl://${ELECTRUM_HOST}:50102,wss://${ELECTRUM_HOST}:50104}"
 fi
 if [[ -z "${SERVICES}" ]]; then
     export SERVICES="tcp://:50101,rpc://:8011"
@@ -60,7 +61,7 @@ fi
 # export SSL_CERTFILE=/etc/letsencrypt/live/electrum1.wojakcoin.cash/fullchain.pem
 # export SSL_KEYFILE=/etc/letsencrypt/live/electrum1.wojakcoin.cash/privkey.pem
 # export ELECTRUM_HOST=electrum1.wojakcoin.cash
-# export REPORT_SERVICES="tcp://electrum1.wojakcoin.cash:50101,ssl://electrum1.wojakcoin.cash:50103,wss://electrum1.wojakcoin.cash:50102"
+# export REPORT_SERVICES="tcp://electrum1.wojakcoin.cash:50101,ssl://electrum1.wojakcoin.cash:50102,wss://electrum1.wojakcoin.cash:50104"
 
 # Tuning
 export LOG_LEVEL="${LOG_LEVEL:-info}"
